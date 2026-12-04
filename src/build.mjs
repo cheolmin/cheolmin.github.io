@@ -1,5 +1,7 @@
 import fs from 'node:fs';
-import zlib from 'node:zlib';
-const p = new URL('./_build.mjs', import.meta.url);
-fs.writeFileSync(p, zlib.gunzipSync(fs.readFileSync(new URL('./build.gz', import.meta.url))));
-await import(p.href);
+const u = 'https://cheolmin.github.io/notion-blog/';
+const h = '<!doctype html><meta charset="utf-8"><title>Redirecting</title><meta http-equiv="refresh" content="0; url=' + u + '"><link rel="canonical" href="' + u + '"><script>location.replace("' + u + '"+location.hash)</' + 'script><a href="' + u + '">' + u + '</a>';
+fs.mkdirSync('_site', { recursive: true });
+fs.writeFileSync('_site/index.html', h);
+fs.writeFileSync('_site/404.html', h);
+console.log('redirect written');
